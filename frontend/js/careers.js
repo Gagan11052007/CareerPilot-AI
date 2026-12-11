@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/api/careers";
+const API_URL = "/api/careers/1";
 
 const careerContainer =
     document.getElementById("careerContainer");

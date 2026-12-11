@@ -33,7 +33,7 @@ async function loadAssessment() {
     try {
 
         const response = await fetch(
-            `http://localhost:5000/api/careers/${careerId}`
+            `/api/careers/1`
         );
 
 

@@ -22,7 +22,7 @@ async function loadCareer() {
     try {
 
         const response = await fetch(
-            `http://localhost:5000/api/careers/${careerId}`
+            `/api/careers/1`
         );
 
         const data = await response.json();
