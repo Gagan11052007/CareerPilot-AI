@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Career Roadmap - CareerPilot AI</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        /* MAIN CONTAINER */
+        .roadmap-main {
+            width: min(1180px, calc(100% - 40px));
+            margin: 35px auto !important;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* HEADER */
+        .roadmap-header {
+            margin-bottom: 25px;
+        }
+
+        .roadmap-header h1 {
+            font-size: 30px;
+            color: #172554;
+            margin-bottom: 8px;
+        }
+
+        .roadmap-header p {
+            color: #64748b;
+        }
+
+        /* INTRO CARD */
+        .roadmap-main .career-card {
+            width: 100%;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 18px;
+            box-sizing: border-box;
+        }
+
+        .roadmap-main .career-card h2 {
+            margin: 12px 0;
+            color: #172554;
+        }
+
+        .roadmap-main .career-card p {
+            line-height: 1.7;
+        }
+
+        /* ROADMAP PANEL */
+        .roadmap-main > .panel {
+            width: 100%;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 18px;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .roadmap-main .panel-header {
+            margin-bottom: 25px;
+        }
+
+        .roadmap-main .panel-header h2 {
+            color: #172554;
+        }
+
+        /* GENERATED ROADMAP CONTENT */
+        #roadmapContainer {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        #roadmapContainer > * {
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* NEXT ACTION */
+        .roadmap-main .next-action {
+            padding: 30px;
+        }
+
+        .roadmap-main .next-action h2 {
+            margin: 12px 0;
+            color: #172554;
+        }
+
+        .roadmap-main .next-action p {
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        /* MOBILE */
+        @media (max-width: 700px) {
+
+            .roadmap-main {
+                width: calc(100% - 24px);
+                margin: 20px auto !important;
+            }
+
+            .roadmap-header h1 {
+                font-size: 25px;
+            }
+
+            .roadmap-main .career-card,
+            .roadmap-main > .panel {
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<main class="main roadmap-main">
+
+    <!-- HEADER -->
+
+    <header class="topbar roadmap-header">
+
+        <div>
+
+            <h1>My Career Roadmap</h1>
+
+            <p id="roadmapCareer">
+                Personalized roadmap
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <!-- INTRO -->
+
+    <section class="career-card">
+
+        <div>
+
+            <p class="small-title">
+                PERSONALIZED FOR YOU
+            </p>
+
+            <h2>
+                Your path to career readiness
+            </h2>
+
+            <p>
+                This roadmap is generated using
+                your current skill levels and
+                identified skill gaps.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ROADMAP -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+
+            <h2>
+                Learning Roadmap
+            </h2>
+
+        </div>
+
+        <div id="roadmapContainer">
+
+            <p>
+                Generating your roadmap...
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- NEXT STEP -->
+
+    <section class="panel next-action">
+
+        <p class="small-title">
+            AFTER COMPLETING YOUR ROADMAP
+        </p>
+
+        <h2>
+            Test your interview readiness
+        </h2>
+
+        <p>
+            Once you improve your identified
+            skill gaps, practice with our
+            career-specific interview simulator.
+        </p>
+
+        <button
+            class="primary-btn"
+            onclick="startInterview()">
+
+            Start Mock Interview
+
+        </button>
+
+    </section>
+
+</main>
+
+
+<script src="js/roadmap.js"></script>
+
+</body>
+
+</html>

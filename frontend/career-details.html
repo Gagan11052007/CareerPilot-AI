@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Career Details - CareerPilot AI</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main class="main career-details-page">
+
+        <!-- CAREER HEADER -->
+        <header class="career-hero">
+
+            <div>
+                <span class="career-label">CAREER OVERVIEW</span>
+
+                <h1 id="careerName">Loading...</h1>
+
+                <p id="careerDescription">
+                    Loading career information...
+                </p>
+
+                <span id="careerCategory" class="category-badge">
+                    Engineering Career
+                </span>
+            </div>
+
+        </header>
+
+
+        <!-- CAREER OVERVIEW -->
+        <section class="career-stats">
+
+            <div class="career-stat-card">
+                <span>📚</span>
+                <p>Total Required Skills</p>
+                <h2 id="totalSkills">0</h2>
+            </div>
+
+            <div class="career-stat-card">
+                <span>⭐</span>
+                <p>High Priority Skills</p>
+                <h2 id="highSkills">0</h2>
+            </div>
+
+            <div class="career-stat-card">
+                <span>📊</span>
+                <p>Average Skill Level</p>
+                <h2 id="averageLevel">0%</h2>
+            </div>
+
+        </section>
+
+
+        <!-- SKILLS ANALYTICS -->
+        <section class="career-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">SKILL REQUIREMENTS</span>
+                    <h2>Skills Analytics</h2>
+                    <p>Explore the skills required for this career.</p>
+                </div>
+            </div>
+
+            <div class="analytics-card">
+
+                <div id="skillsContainer">
+                    <p>Loading skills...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SKILL DISTRIBUTION -->
+        <section class="career-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">CAREER INSIGHTS</span>
+                    <h2>Skill Distribution</h2>
+                    <p>Understand the importance of different skill levels.</p>
+                </div>
+            </div>
+
+            <div class="distribution-card">
+
+                <div class="donut-chart" id="skillDonut">
+
+                    <div class="donut-center">
+                        <h2 id="donutTotal">0</h2>
+                        <p>Total Skills</p>
+                    </div>
+
+                </div>
+
+                <div class="chart-legend">
+
+                    <div>
+                        <span class="legend-dot high-dot"></span>
+                        <span>Advanced (80% and above)</span>
+                        <strong id="advancedCount">0</strong>
+                    </div>
+
+                    <div>
+                        <span class="legend-dot medium-dot"></span>
+                        <span>Intermediate (60–79%)</span>
+                        <strong id="intermediateCount">0</strong>
+                    </div>
+
+                    <div>
+                        <span class="legend-dot basic-dot"></span>
+                        <span>Foundation (Below 60%)</span>
+                        <strong id="foundationCount">0</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECOMMENDED TECHNOLOGIES -->
+        <section class="career-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">WHAT TO LEARN</span>
+                    <h2>Recommended Technologies & Skills</h2>
+                    <p>Important areas to focus on for this career.</p>
+                </div>
+            </div>
+
+            <div class="technology-card">
+
+                <div id="technologyContainer" class="technology-tags">
+                    <p>Loading recommendations...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ASSESSMENT BUTTON -->
+        <section class="assessment-cta">
+
+            <div>
+                <h2>Ready to evaluate your skills?</h2>
+
+                <p>
+                    Take your personalized skill assessment
+                    and discover where you need to improve.
+                </p>
+            </div>
+
+            <button
+                class="primary-btn"
+                onclick="startAssessment()">
+
+                Start Skill Assessment →
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <script src="js/career-details.js"></script>
+
+</body>
+
+</html>

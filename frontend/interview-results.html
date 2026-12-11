@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Interview Results - CareerPilot AI</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* MAIN CONTAINER */
+        .interview-results-main {
+            width: min(1180px, calc(100% - 40px));
+            margin: 35px auto !important;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* HEADER */
+        .results-header {
+            margin-bottom: 28px;
+        }
+
+        .results-header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+            color: #172554;
+        }
+
+        .results-header p {
+            color: #64748b;
+        }
+
+        /* OVERALL SCORE */
+        .interview-results-main .career-card {
+            width: 100%;
+            min-height: 190px;
+            padding: 35px 40px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            box-sizing: border-box;
+            margin-bottom: 28px;
+        }
+
+        .career-card .small-title {
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .career-card h2 {
+            font-size: 38px;
+            margin: 15px 0;
+        }
+
+        .career-card .score {
+            width: 105px;
+            height: 105px;
+            min-width: 105px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        /* SCORE BREAKDOWN */
+        .interview-results-main .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .interview-results-main .stat-card {
+            min-height: 125px;
+            padding: 25px;
+            border-radius: 16px;
+            background: white;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+        }
+
+        .interview-results-main .stat-card span {
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .interview-results-main .stat-card strong {
+            color: #2563eb;
+            font-size: 30px;
+        }
+
+        /* RESULT PANELS */
+        .interview-results-main .panel {
+            width: 100%;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 18px;
+            background: white;
+            box-sizing: border-box;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+        }
+
+        .interview-results-main .panel-header {
+            margin-bottom: 22px;
+        }
+
+        .interview-results-main .panel h2 {
+            margin-bottom: 15px;
+            color: #172554;
+        }
+
+        .interview-results-main .small-title {
+            margin-bottom: 10px;
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* NEXT ACTION */
+        .interview-results-main .next-action p {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .interview-results-main .primary-btn {
+            margin-top: 10px;
+        }
+
+        /* TABLET */
+        @media (max-width: 900px) {
+            .interview-results-main .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        /* MOBILE */
+        @media (max-width: 600px) {
+            .interview-results-main {
+                width: calc(100% - 24px);
+                margin: 20px auto !important;
+            }
+
+            .results-header h1 {
+                font-size: 25px;
+            }
+
+            .interview-results-main .career-card {
+                padding: 25px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .interview-results-main .career-card .score {
+                width: 85px;
+                height: 85px;
+                min-width: 85px;
+            }
+
+            .interview-results-main .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .interview-results-main .panel {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="main interview-results-main">
+
+    <!-- HEADER -->
+    <header class="topbar results-header">
+        <div>
+            <h1>Interview Performance</h1>
+            <p>Here's how you performed in your mock interview.</p>
+        </div>
+    </header>
+
+    <!-- OVERALL SCORE -->
+    <section class="career-card">
+
+        <div>
+            <p class="small-title">OVERALL INTERVIEW SCORE</p>
+
+            <h2 id="overallScore">0%</h2>
+
+            <p id="overallMessage">
+                Analyzing your performance...
+            </p>
+        </div>
+
+        <div class="score" id="scoreCircle">
+            0%
+        </div>
+
+    </section>
+
+    <!-- SCORE BREAKDOWN -->
+    <section class="stats">
+
+        <div class="stat-card">
+            <span>Technical Knowledge</span>
+            <strong id="technicalScore">0%</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Communication</span>
+            <strong id="clarityScore">0%</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Answer Relevance</span>
+            <strong id="relevanceScore">0%</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Explanation Quality</span>
+            <strong id="explanationScore">0%</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Practical Knowledge</span>
+            <strong id="practicalScore">0%</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Questions Answered</span>
+            <strong id="questionCount">0</strong>
+        </div>
+
+    </section>
+
+    <!-- QUESTION PERFORMANCE -->
+    <section class="panel">
+
+        <div class="panel-header">
+            <h2>Question-by-Question Performance</h2>
+        </div>
+
+        <div id="questionResults"></div>
+
+    </section>
+
+    <!-- AREAS TO IMPROVE -->
+    <section class="panel">
+
+        <p class="small-title">AREAS TO IMPROVE</p>
+
+        <h2>Your Interview Gaps</h2>
+
+        <div id="weakAreas"></div>
+
+    </section>
+
+    <!-- NEXT ACTION -->
+    <section class="panel next-action">
+
+        <p class="small-title">RECOMMENDED NEXT STEP</p>
+
+        <h2 id="nextAction">
+            Improving your interview skills
+        </h2>
+
+        <p id="nextActionText">
+            Your personalized recommendation will appear here.
+        </p>
+
+        <button class="primary-btn" onclick="goToDashboard()">
+            Go To Dashboard
+        </button>
+
+    </section>
+
+</main>
+
+<script src="js/interview-results.js"></script>
+<script src="js/readiness.js"></script>
+
+</body>
+</html>

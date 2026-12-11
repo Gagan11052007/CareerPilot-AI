@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Skill Assessment - CareerPilot AI</title>
+
+    <link rel="stylesheet" href="css/style.css">
+<style>
+
+/* Centre the Skill Assessment page */
+
+.assessment-main {
+    width: min(1300px, calc(100% - 40px));
+    max-width: 1300px;
+    margin: 35px auto !important;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Centre assessment content */
+
+.assessment-card {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Responsive layout */
+
+@media (max-width: 700px) {
+
+    .assessment-main {
+        width: calc(100% - 24px);
+        margin: 20px auto !important;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+    <main class="main assessment-main"></main>
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>Skill Assessment</h1>
+
+                <p id="careerTitle">
+                    Loading your selected career...
+                </p>
+
+            </div>
+
+        </header>
+
+
+        <!-- PROGRESS -->
+
+        <section class="panel">
+
+            <div class="skill-info">
+
+                <span id="questionNumber">
+                    Question 1
+                </span>
+
+                <span id="progressText">
+                    0%
+                </span>
+
+            </div>
+
+
+            <div class="progress">
+
+                <div
+                    id="assessmentProgress"
+                    class="progress-fill"
+                    style="width:0%">
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <br>
+
+
+        <!-- QUESTION -->
+
+        <section class="panel assessment-card">
+
+            <p class="small-title">
+                SKILL ASSESSMENT
+            </p>
+
+            <h2 id="questionText">
+                Loading question...
+            </h2>
+
+
+            <div id="answerOptions"
+                 class="answer-options">
+
+            </div>
+
+
+            <div class="assessment-buttons">
+
+                <button
+                    id="nextButton"
+                    class="primary-btn"
+                    disabled>
+
+                    Next
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="js/assessment.js"></script>
+
+</body>
+
+</html>

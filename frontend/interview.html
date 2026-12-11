@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>     <meta charset="UTF-8">    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>AI Virtual Interview - CareerPilot AI</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+    /* MAIN CONTAINER */
+    .interview-main {
+        width: min(1180px, calc(100% - 40px));
+        margin: 35px auto !important;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    /* HEADER */
+    .interview-header {
+        margin-bottom: 25px;
+    }
+
+    .interview-header h1 {
+        font-size: 30px;
+        color: #172554;
+        margin-bottom: 8px;
+    }
+
+    .interview-header p {
+        color: #64748b;
+    }
+
+    /* PROGRESS PANEL */
+    .interview-main > .panel {
+        width: 100%;
+        box-sizing: border-box;
+        margin-bottom: 25px;
+        border-radius: 16px;
+    }
+
+    /* VIDEO INTERVIEW */
+    .video-interview {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        margin: 25px 0;
+    }
+
+    .video-box {
+        background: #171f35;
+        color: white;
+        border-radius: 18px;
+        padding: 25px;
+        min-height: 340px;
+        text-align: center;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .video-box > p:first-child {
+        font-size: 13px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        margin-bottom: 20px;
+        color: #cbd5e1;
+    }
+
+    .video-box video {
+        width: 100%;
+        height: 230px;
+        border-radius: 12px;
+        background: #252525;
+        object-fit: cover;
+    }
+
+    .ai-avatar {
+        width: 110px;
+        height: 110px;
+        margin: 15px auto;
+        border-radius: 50%;
+        background: white;
+        color: #2563eb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 35px;
+        font-weight: bold;
+    }
+
+    .video-box h3 {
+        margin: 10px 0;
+    }
+
+    .camera-status {
+        font-size: 13px;
+        margin-top: 12px;
+        color: #cbd5e1;
+    }
+
+    /* VIDEO CONTROLS */
+    .video-controls {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin: 25px 0;
+    }
+
+    .video-controls button {
+        padding: 12px 22px;
+        border: none;
+        border-radius: 9px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    /* QUESTION CARD */
+    .interview-card {
+        padding: 30px;
+    }
+
+    .interview-card h2 {
+        line-height: 1.5;
+        margin: 15px 0;
+        color: #172554;
+    }
+
+    .interview-card textarea {
+        width: 100%;
+        min-height: 130px;
+        box-sizing: border-box;
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 10px;
+        resize: vertical;
+    }
+
+    .interview-controls {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 20px;
+    }
+
+    /* FEEDBACK */
+    .feedback-panel {
+        padding: 30px;
+    }
+
+    .feedback-panel .stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 15px;
+        margin: 25px 0;
+    }
+
+    .feedback-panel .stat-card {
+        padding: 20px;
+        border-radius: 12px;
+        background: #f8fafc;
+        box-sizing: border-box;
+    }
+
+    .feedback-panel .stat-card span {
+        display: block;
+        color: #64748b;
+        margin-bottom: 12px;
+    }
+
+    .feedback-panel .stat-card strong {
+        font-size: 25px;
+        color: #2563eb;
+    }
+
+    .feedback-panel .panel {
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 12px;
+        background: #f8fafc;
+        box-sizing: border-box;
+    }
+
+    .feedback-panel .panel h3 {
+        margin: 12px 0;
+    }
+
+    /* TABLET */
+    @media (max-width: 900px) {
+        .feedback-panel .stats {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    /* MOBILE */
+    @media (max-width: 650px) {
+
+        .interview-main {
+            width: calc(100% - 24px);
+            margin: 20px auto !important;
+        }
+
+        .interview-header h1 {
+            font-size: 24px;
+        }
+
+        .video-interview {
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        .video-box {
+            min-height: 280px;
+        }
+
+        .video-box video {
+            height: 220px;
+        }
+
+        .interview-card,
+        .feedback-panel {
+            padding: 20px;
+        }
+
+        .feedback-panel .stats {
+            grid-template-columns: 1fr;
+        }
+
+        .video-controls button {
+            flex: 1 1 120px;
+        }
+    }
+
+</style>
+
+</head>
+
+<body>
+
+<main class="main interview-main">
+
+
+<!-- HEADER -->
+
+<header class="topbar interview-header">
+
+    <div>
+        <h1>CareerPilot AI Interview Room</h1>
+
+        <p id="interviewCareer">
+            Preparing your interview...
+        </p>
+    </div>
+
+</header>
+
+
+<!-- INTERVIEW PROGRESS -->
+
+<section class="panel">
+
+    <div class="skill-info">
+
+        <span id="interviewQuestionNumber">
+            Question 1
+        </span>
+
+        <span id="interviewProgress">
+            0%
+        </span>
+
+    </div>
+
+    <div class="progress">
+
+        <div
+            id="interviewProgressBar"
+            class="progress-fill"
+            style="width:0%">
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- VIDEO INTERVIEW ROOM -->
+
+<section class="video-interview">
+
+    <!-- AI INTERVIEWER -->
+
+    <div class="video-box">
+
+        <p>AI INTERVIEWER</p>
+
+        <div class="ai-avatar">
+            AI
+        </div>
+
+        <h3>CareerPilot AI</h3>
+
+        <p>
+            Your intelligent virtual interviewer
+        </p>
+
+        <p class="camera-status" id="aiStatus">
+            Interviewer ready
+        </p>
+
+    </div>
+
+
+    <!-- STUDENT CAMERA -->
+
+    <div class="video-box">
+
+        <p>YOUR CAMERA</p>
+
+        <video
+            id="cameraPreview"
+            autoplay
+            muted
+            playsinline>
+        </video>
+
+        <p class="camera-status" id="cameraStatus">
+            Camera not started
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- VIDEO CONTROLS -->
+
+<div class="video-controls">
+
+    <button id="startCamera">
+        Start Camera
+    </button>
+
+    <button id="toggleCamera">
+        Camera Off
+    </button>
+
+    <button id="toggleMic">
+        Microphone Off
+    </button>
+
+</div>
+
+
+<!-- INTERVIEW QUESTION -->
+
+<section class="panel interview-card">
+
+    <p class="small-title">
+        AI INTERVIEW QUESTION
+    </p>
+
+    <h2 id="interviewQuestion">
+        Loading question...
+    </h2>
+
+    <button id="speakQuestion" class="primary-btn">
+        🔊 Hear Question
+    </button>
+
+    <textarea
+        id="answerInput"
+        placeholder="Your spoken answer will appear here..."
+        readonly>
+    </textarea>
+
+    <div class="interview-controls">
+
+        <button
+            id="submitAnswer"
+            class="primary-btn">
+
+            Submit Answer
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- FEEDBACK -->
+
+<section
+    id="feedbackPanel"
+    class="panel feedback-panel"
+    style="display:none;">
+
+    <p class="small-title">
+        INTERVIEW FEEDBACK
+    </p>
+
+    <h2 id="feedbackTitle">
+        Feedback
+    </h2>
+
+    <p id="feedbackText"></p>
+
+
+    <!-- FEEDBACK SCORES -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <span>Relevance</span>
+            <strong id="relevanceScore">0%</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Communication</span>
+            <strong id="clarityScore">0%</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Technical Knowledge</span>
+            <strong id="technicalScore">0%</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Explanation</span>
+            <strong id="explanationScore">0%</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Practical Knowledge</span>
+            <strong id="practicalScore">0%</strong>
+        </div>
+
+    </div>
+
+
+    <!-- STRENGTHS AND IMPROVEMENTS -->
+
+    <div class="panel">
+
+        <h3>Strengths</h3>
+
+        <p id="strengthsText"></p>
+
+        <h3>Areas to Improve</h3>
+
+        <p id="improvementsText"></p>
+
+    </div>
+
+
+    <button
+        id="nextInterviewQuestion"
+        class="primary-btn">
+
+        Next Question
+
+    </button>
+
+</section>
+
+
+</main>
+
+<script src="js/interview\.js"></script>
+
+</body>
+
+</html>

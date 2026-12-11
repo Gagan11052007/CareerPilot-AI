@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Skill Gap Analysis - CareerPilot AI</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        /* MAIN CONTAINER */
+        .skillgaps-main {
+            width: min(1180px, calc(100% - 40px));
+            margin: 35px auto !important;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* HEADER */
+        .skillgaps-header {
+            margin-bottom: 25px;
+        }
+
+        .skillgaps-header h1 {
+            font-size: 30px;
+            color: #172554;
+            margin-bottom: 8px;
+        }
+
+        .skillgaps-header p {
+            color: #64748b;
+        }
+
+        /* SUMMARY CARDS */
+        .skillgaps-main .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .skillgaps-main .stat-card {
+            min-height: 125px;
+            padding: 25px;
+            border-radius: 16px;
+            background: white;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+        }
+
+        .skillgaps-main .stat-card span {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .skillgaps-main .stat-card strong {
+            font-size: 30px;
+            color: #2563eb;
+        }
+
+        /* RESULT PANEL */
+        .skillgaps-main > .panel {
+            width: 100%;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 18px;
+            box-sizing: border-box;
+        }
+
+        .skillgaps-main .panel-header {
+            margin-bottom: 25px;
+        }
+
+        .skillgaps-main .panel h2 {
+            color: #172554;
+            margin-bottom: 12px;
+        }
+
+        /* RESULTS CONTAINER */
+        #resultsContainer,
+        #recommendationList {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        #resultsContainer > *,
+        #recommendationList > * {
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* NEXT ACTION */
+        .skillgaps-main .next-action {
+            padding: 30px;
+        }
+
+        .skillgaps-main .next-action p {
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        /* TABLET */
+        @media (max-width: 950px) {
+
+            .skillgaps-main .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+        }
+
+        /* MOBILE */
+        @media (max-width: 600px) {
+
+            .skillgaps-main {
+                width: calc(100% - 24px);
+                margin: 20px auto !important;
+            }
+
+            .skillgaps-header h1 {
+                font-size: 25px;
+            }
+
+            .skillgaps-main .stats {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .skillgaps-main > .panel {
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<main class="main skillgaps-main">
+
+    <!-- HEADER -->
+
+    <header class="topbar skillgaps-header">
+
+        <div>
+
+            <h1>Skill Gap Analysis</h1>
+
+            <p>
+                Here's where you currently stand
+                compared with your target career.
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <!-- SUMMARY -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <span>Strong Skills</span>
+            <strong id="strongCount">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Needs Improvement</span>
+            <strong id="improvementCount">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Critical Gaps</span>
+            <strong id="criticalCount">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Total Skills</span>
+            <strong id="totalCount">0</strong>
+        </div>
+
+    </section>
+
+
+    <!-- SKILL GAP RESULTS -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+            <h2>Your Skill Gaps</h2>
+        </div>
+
+        <div id="resultsContainer"></div>
+
+    </section>
+
+
+    <!-- NEXT STEP -->
+
+    <section class="panel next-action">
+
+        <p class="small-title">
+            RECOMMENDED NEXT STEP
+        </p>
+
+        <h2 id="recommendation">
+            Analyzing your results...
+        </h2>
+
+        <p id="recommendationText"></p>
+
+        <button
+            class="primary-btn"
+            onclick="continueToRoadmap()">
+
+            View My Roadmap
+
+        </button>
+
+    </section>
+
+
+    <!-- PERSONALIZED RECOMMENDATIONS -->
+
+    <section class="panel">
+
+        <h2>AI Career Recommendations</h2>
+
+        <p>
+            Based on your skill assessment, here are
+            the areas you should focus on.
+        </p>
+
+        <div id="recommendationList">
+            Loading recommendations...
+        </div>
+
+    </section>
+
+</main>
+
+
+<script src="js/skill-gaps.js"></script>
+
+</body>
+
+</html>

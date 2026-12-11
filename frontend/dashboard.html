@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareerPilot AI - Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            CareerPilot <span>AI</span>
+        </div>
+
+        <nav>
+    <a class="active" href="dashboard.html">Dashboard</a>
+    <a href="careers.html">Career Explorer</a>
+    <a href="assessment.html">Skill Assessment</a>
+    <a href="skill-gaps.html">Skill Gaps</a>
+    <a href="interview.html">Interview Simulator</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="interview-results.html">Progress</a>
+</nav>
+
+        <div class="sidebar-bottom">
+            <a href="#">Settings</a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div>
+                <h1>Good evening 👋</h1>
+                <p>Let's continue building your career.</p>
+            </div>
+
+            <div class="profile">
+                <div class="profile-circle">G</div>
+
+                <div>
+                    <strong>Student</strong>
+                    <small>Career Explorer</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- CAREER TARGET -->
+        <section class="career-card">
+
+            <div>
+                <p class="small-title">YOUR TARGET CAREER</p>
+
+               <h2 id="targetCareer">Loading career...</h2>
+                <p>
+                    Your current profile is being compared
+                    with the skills required for this career.
+                </p>
+            </div>
+
+            <div class="readiness">
+
+                <div class="score" id="dashboardReadiness">
+    --
+</div>
+
+
+                <div>
+                    <strong>Career Readiness</strong>
+                    <p>Keep improving your skill gaps.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STAT CARDS -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <span>Technical Skills</span>
+                <strong id="dashboardSkills">
+    --
+</strong>
+                <p>Good progress</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Communication</span>
+                <strong id="dashboardCommunication">
+    --
+</strong>
+                <p>Needs improvement</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Projects</span>
+                <strong>70%</strong>
+                <p>Good progress</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Interview</span>
+                <strong id="dashboardInterview">
+    --
+</strong>
+                <p>Needs practice</p>
+            </div>
+
+        </section>
+
+
+        <!-- CONTENT GRID -->
+        <section class="dashboard-grid">
+
+            <!-- SKILL GAP -->
+            <!-- SKILL GAP -->
+<div class="panel">
+
+    <div class="panel-header">
+        <h2>Skill Gap Analysis</h2>
+       <button onclick="window.location.href='skill-gaps.html'">
+    View All
+</button>
+
+    <div id="dashboardSkillGaps">
+        <p>Complete your skill assessment to see your results.</p>
+    </div>
+
+</div>
+
+            <!-- NEXT ACTION -->
+            <div class="panel next-action">
+
+                <p class="small-title">RECOMMENDED NEXT STEP</p>
+<h2 id="recommendationTitle">
+    Complete your skill assessment
+</h2>
+
+<p id="recommendationDescription">
+    Your personalized recommendations will appear here
+    after completing your skill assessment.
+</p>
+                <button class="primary-btn">
+                    Start Practice
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTERVIEW -->
+        <section class="interview-panel">
+
+            <div>
+
+                <p class="small-title">INTERVIEW SIMULATOR</p>
+
+                <h2>Ready for your next interview?</h2>
+
+                <p>
+                    Practice questions based on your selected
+                    career and current skill level.
+                </p>
+
+            </div>
+
+            <button class="primary-btn">
+                Start Mock Interview
+            </button>
+
+        </section>
+        <section class="dashboard-extra">
+
+    <div class="dashboard-card">
+
+        <h3>Career Readiness</h3>
+
+        <div class="score-circle">
+            <span id="careerReadiness">0%</span>
+        </div>
+
+        <p>Your overall career preparation score.</p>
+
+    </div>
+
+
+    <div class="dashboard-card">
+
+        <h3>Roadmap Completion</h3>
+
+        <h2 id="roadmapCompletion">0%</h2>
+
+        <p>Skills completed in your learning roadmap.</p>
+
+    </div>
+
+</section>
+
+<!-- STUDENT ACTIVITY SECTION -->
+
+<section class="activity-section">
+
+    <div class="activity-heading">
+        <p class="small-title">YOUR JOURNEY</p>
+        <h2>Student Activity & Achievements</h2>
+        <p>Track your learning progress and career development.</p>
+    </div>
+
+    <div class="activity-grid">
+
+        <div class="activity-card">
+            <div class="activity-icon">🎯</div>
+            <h3>Skills Completed</h3>
+            <h2 id="completedSkillsCount">0</h2>
+            <p>Skills completed in your roadmap</p>
+        </div>
+
+        <div class="activity-card">
+            <div class="activity-icon">🎤</div>
+            <h3>Interview Practice</h3>
+            <h2 id="interviewPracticeCount">0</h2>
+            <p>Interview sessions completed</p>
+        </div>
+
+        <div class="activity-card">
+            <div class="activity-icon">📚</div>
+            <h3>Learning Progress</h3>
+            <h2 id="learningProgressValue">0%</h2>
+            <p>Your roadmap learning progress</p>
+        </div>
+
+    </div>
+
+    <div class="achievements-panel">
+
+        <h3>🏆 Recent Achievements</h3>
+
+        <div id="recentAchievements">
+            <p>Complete learning activities to unlock achievements.</p>
+        </div>
+
+    </div>
+
+</section>
+    </main>
+
+    <script src="js/dashboard.js"></script>
+
+</body>
+
+</html>

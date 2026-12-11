@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Career Explorer - CareerPilot AI</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        /* MAIN CONTAINER */
+        .career-explorer-main {
+            width: min(1180px, calc(100% - 40px));
+            margin: 35px auto !important;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* HEADER */
+        .career-explorer-header {
+            margin-bottom: 30px;
+        }
+
+        .career-explorer-header h1 {
+            font-size: 30px;
+            color: #172554;
+            margin-bottom: 8px;
+        }
+
+        .career-explorer-header p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* CAREER GRID */
+        #careerContainer {
+            width: 100%;
+            box-sizing: border-box;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        #careerContainer > * {
+            min-width: 0;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* TABLET */
+        @media (max-width: 950px) {
+            #careerContainer {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        /* MOBILE */
+        @media (max-width: 600px) {
+
+            .career-explorer-main {
+                width: calc(100% - 24px);
+                margin: 20px auto !important;
+            }
+
+            .career-explorer-header h1 {
+                font-size: 25px;
+            }
+
+            #careerContainer {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<main class="main career-explorer-main">
+
+    <!-- HEADER -->
+
+    <header class="topbar career-explorer-header">
+
+        <div>
+
+            <h1>Career Explorer</h1>
+
+            <p>
+                Select a career path to discover
+                the skills you need.
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <!-- CAREER LIST -->
+
+    <section>
+
+        <div id="careerContainer" class="career-list">
+
+            <p>Loading careers...</p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<script src="js/careers.js"></script>
+
+</body>
+
+</html>
